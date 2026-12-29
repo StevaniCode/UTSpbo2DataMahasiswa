@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ judul }}</title>
+<h1>{{ judul }}</h1>
+{% if error %}<p role="alert" style="color:red">{{ error }}</p>{% endif %}
+<form method="post">
+<p><label>NIM<br><input name="nim" value="{{ m.nim }}" maxlength="20" required></label></p>
+<p><label>Nama<br><input name="nama" value="{{ m.nama }}" maxlength="100" required></label></p>
+<p><label>Jurusan<br><input name="jurusan" value="{{ m.jurusan }}" maxlength="100" required></label></p>
+<p><label>IPK (0–4)<br><input name="ipk" type="number" min="0" max="4" step="any" value="{{ m.ipk }}" required></label></p>
+<button>Simpan</button> <a href="{{ url_for('web.index') }}">Batal</a>
+</form>

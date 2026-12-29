@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Mahasiswa</title>
+<h1>Data Mahasiswa</h1>
+<p><a href="{{ url_for('web.tambah') }}">Tambah mahasiswa</a></p>
+<div style="overflow-x:auto">
+<table border="1" cellpadding="6">
+<tr><th>ID</th><th>NIM</th><th>Nama</th><th>Jurusan</th><th>IPK</th><th>Aksi</th></tr>
+{% for m in daftar %}
+<tr><td>{{ m.id }}</td><td>{{ m.nim }}</td><td>{{ m.nama }}</td><td>{{ m.jurusan }}</td><td>{{ "%.2f"|format(m.ipk) }}</td>
+<td><a href="{{ url_for('web.edit', id=m.id) }}">Edit</a>
+<form method="post" action="{{ url_for('web.hapus', id=m.id) }}" style="display:inline" data-nama="{{ m.nama }}" onsubmit="return confirm('Hapus data ' + this.dataset.nama + '?')"><button>Hapus</button></form></td></tr>
+{% else %}
+<tr><td colspan="6">Belum ada data.</td></tr>
+{% endfor %}
+</table>
+</div>
